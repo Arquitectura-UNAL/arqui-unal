@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-12-29
+
+### Agregado
+
+- Contadores de personas conectadas y horarios armados.
+
 ## [0.3.2] - 2026-12-29
 
 ### Cambiado
