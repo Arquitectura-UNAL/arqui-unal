@@ -6,6 +6,16 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-12-29
+
+### Agregado
+
+- Agradecimientos en «Cuadra tu horario»: Sofía Sepúlveda, Sofía Martínez y Antonio Porras Silva.
+
+### Cambiado
+
+- Oferta 2027-1 de Construcción actualizada.
+
 ## [0.4.0] - 2026-12-29
 
 ### Agregado
