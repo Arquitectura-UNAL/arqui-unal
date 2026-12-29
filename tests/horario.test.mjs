@@ -1,3 +1,4 @@
+import { armados, renglones } from '../src/scripts/contador.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -180,4 +181,12 @@ test('una carrera conserva sus prerrequisitos si la materia no viene en su archi
   const r = unir(previo, [de('3534', '10', '2', null), de('3535', '11', '1', '9 Otra cosa (M)')], { parcial: true, sem: '2027-1' });
   const pide = (c) => paquete(r.materias, r.planes[c]).materias.find((m) => m[0] === '1')[4];
   assert.deepEqual(pide('sistemas'), ['Lo de antes']); assert.deepEqual(pide('electrica'), ['Otra cosa']);
+});
+
+test('contadores: solo cuentan las carreras con un horario de tres materias o más', () => {
+  const m = (n) => Array.from({ length: n }, (_, i) => ['300' + i, '1']);
+  assert.deepEqual(armados({ por: { artes: { variantes: [m(1), m(3)] }, construccion: { variantes: [m(2)] }, arquitectura: {} } }), ['artes']);
+  assert.deepEqual(armados(null), []);
+  assert.deepEqual(renglones({ conectados: 1, armados: 0 }), [['1', 'conectado']]);
+  assert.deepEqual(renglones({ conectados: 12345, armados: 1 }), [['12.345', 'conectados'], ['1', 'horario', 'armado']]);
 });

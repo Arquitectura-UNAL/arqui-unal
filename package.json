@@ -1,6 +1,6 @@
 {
   "name": "arqui-medellin",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Hub estudiantil de la Facultad de Arquitectura, UNAL Medellín",
   "private": true,
   "type": "module",
