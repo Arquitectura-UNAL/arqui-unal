@@ -2,6 +2,7 @@
 import { Component, html } from 'htm/preact';
 import { CARRERAS } from '../../data/carreras.js';
 import { AQUI, FACULTADES } from '../../data/facultades.js';
+import { GRACIAS } from '../../data/gracias.js';
 import { avisoOferta } from './calculo.js';
 import { cuentas, renglones } from '../contador.js';
 import { periodo, adelanto } from '../../data/horarios/oferta.json';
@@ -44,6 +45,10 @@ export const Selector = ({ ultima }) => html`<div class="jv elegir">
         ? html`<span aria-current="true"><i style=${'background:' + f.color}></i>${f.nombre}<small>Estás aquí</small></span>`
         : html`<a href=${f.url}><i style=${'background:' + f.color}></i>${f.nombre}</a>`}</li>`)}</ul>
     </div>
+    ${GRACIAS.length > 0 && html`<section class="gracias" aria-labelledby="gracias">
+      <h2 id="gracias">Gracias a quienes pasaron los horarios</h2>
+      <ul>${GRACIAS.map((p) => html`<li key=${p.nombre}><img src=${'/img/logo-' + p.carrera + '.webp'} alt=${CARRERAS.find((c) => c.id === p.carrera).nombre} width="32" height="32" loading="lazy" decoding="async" />${p.nombre}</li>`)}</ul>
+    </section>`}
     <p class="elegir__nota">Es para las carreras de la Facultad de Arquitectura, en la UNAL Medellín. Trae las materias de Arquitectura, Construcción y Artes Plásticas y las de libre elección: escoges los grupos y ves de una si dos clases se cruzan. Puedes comparar hasta tres versiones y descargar tu horario como imagen o PDF. La inscripción se hace en el SIA.</p>
   </main>
 </div>`;
