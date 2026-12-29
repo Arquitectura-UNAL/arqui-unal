@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-29
+
+### Cambiado
+
+- «Cuadra tu horario»: Geología aplicada e Historia del arte I con su oferta 2027-1.
+
 ## [0.2.0] - 2026-12-29
 
 ### Añadido
