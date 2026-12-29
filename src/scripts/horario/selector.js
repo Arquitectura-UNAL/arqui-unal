@@ -33,6 +33,6 @@ export const Selector = ({ ultima }) => html`<div class="jv elegir">
     <p class="elegir__oferta"><b>Horarios ${adelanto ?? periodo}.</b> ${adelanto ? html`Los que siguen en <em class="viejo">${periodo}</em> salen en rojo.` : avisoOferta(periodo)}</p>
     <ul class="carreras">${CARRERAS.map((c) => html`<li key=${c.id}><a href=${'#' + c.id} aria-current=${c.id === ultima ? 'true' : undefined}>
       <img src=${'/img/logo-' + c.id + '.webp'} alt="" width="56" height="56" loading="lazy" decoding="async" /><span>${c.nombre}</span></a></li>`)}</ul>
-    <p class="elegir__nota">Es para las carreras de la Facultad de Arquitectura, en la UNAL Medellín. Trae las materias de Arquitectura y Artes Plásticas y las de libre elección (las de Construcción aún no están): escoges los grupos y ves de una si dos clases se cruzan. Puedes comparar hasta tres versiones y descargar tu horario como imagen o PDF. La inscripción se hace en el SIA.</p>
+    <p class="elegir__nota">Es para las carreras de la Facultad de Arquitectura, en la UNAL Medellín. Trae las materias de Arquitectura, Construcción y Artes Plásticas y las de libre elección: escoges los grupos y ves de una si dos clases se cruzan. Puedes comparar hasta tres versiones y descargar tu horario como imagen o PDF. La inscripción se hace en el SIA.</p>
   </main>
 </div>`;
