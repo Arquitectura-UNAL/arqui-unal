@@ -2,7 +2,7 @@
 
 Web estudiantil de la Facultad de Arquitectura, UNAL Medellín. Parte del diseño de la web de Minas Medellín.
 
-Publicada en https://arquitectura-unal.github.io/ (GitHub Pages, con cada cambio en main).
+Publicada en https://arquitectura-unal.github.io/arqui-unal/ (GitHub Pages, con cada cambio en main).
 
     npm install
     npm run dev

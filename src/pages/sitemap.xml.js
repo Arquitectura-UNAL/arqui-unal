@@ -3,6 +3,6 @@ const rutas = Object.keys(import.meta.glob('./*.astro')).map((f) => f.slice(2, -
 
 export const GET = ({ site }) => new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${rutas.map((r) => `  <url><loc>${new URL(r, site)}</loc></url>`).join('\n')}
+${rutas.map((r) => `  <url><loc>${new URL(r, new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), site))}</loc></url>`).join('\n')}
 </urlset>
 `, { headers: { 'Content-Type': 'application/xml' } });

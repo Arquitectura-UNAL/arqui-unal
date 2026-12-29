@@ -87,11 +87,11 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
   const claves = await caches.keys();
-  await Promise.all(claves.filter((c) => c !== CACHE).map((c) => caches.delete(c)));
+  await Promise.all(claves.filter((c) => c.startsWith('arqui-') && c !== CACHE).map((c) => caches.delete(c)));
   await self.clients.claim();
 })()));
 self.addEventListener('fetch', (e) => {
   const { origin, pathname } = new URL(e.request.url);
-  if (e.request.method !== 'GET' || origin !== location.origin || pathname === VERSION || pathname.startsWith('/arquitectura-unal/')) return; // esa es la web de la carrera
+  if (e.request.method !== 'GET' || origin !== location.origin || pathname === VERSION) return;
   e.respondWith(responder(e, origin + pathname, pathname)); // sin lo que va tras «?»: es la misma página
 });
