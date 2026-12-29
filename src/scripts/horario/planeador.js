@@ -16,7 +16,7 @@ const TIPO = {
   L: { c: 'libre', n: 'Libre elección' }, P: { c: 'grado', n: 'Trabajo de grado' }, E: { c: 'niv', n: 'Nivelación' },
 };
 const ORDEN = 'BOCTLPE';
-const COMP = [['libre', 'Libre elección']]; // por ahora la Facultad solo tiene cargadas las de libre elección
+const COMP = [['todo', 'Todo'], ['fund', 'Fundamentación'], ['disc', 'Disciplinar'], ['libre', 'Libre elección'], ['niv', 'Nivelación'], ['grado', 'Grado']];
 const POR_PAGINA = 12, GRUPOS_POR_PAGINA = 12;
 const LETRAS = 'ABC';
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -38,12 +38,14 @@ export class Planeador extends Component {
     this.M = []; this.POR = {};
     this.suma(props.datos);
     if (props.libre) this.suma(props.libre);
+    this.tienePlan = this.M.some((m) => m.t !== 'L');
     const g = props.guardado ?? {};
     const { lista: variantes, v } = C.variantes(this.POR, g), puestas = variantes[v];
     const abierta = this.POR[g.abierta] ? g.abierta : null;
     const antes = (g.variantes?.[g.v] ?? g.puestas ?? []).map((p) => this.POR[p?.[0]]).filter((m) => C.renovada(m, g.nuevas));
+    const compInicial = COMP.some(([id]) => id === g.comp) ? (this.tienePlan || g.comp === 'libre' ? g.comp : 'libre') : (this.tienePlan ? 'todo' : 'libre');
     this.state = {
-      libre: props.libre ? 'lista' : null, ancho: window.innerWidth, comp: COMP.some(([id]) => id === g.comp) ? g.comp : 'libre', tipo: TIPO[g.tipo] ? g.tipo : null, q: '', abierta, pag: 0, pagG: 0,
+      libre: props.libre ? 'lista' : null, ancho: window.innerWidth, comp: compInicial, tipo: TIPO[g.tipo] ? g.tipo : null, q: '', abierta, pag: 0, pagG: 0,
       puestas, variantes, v, mira: null, aviso: antes.length ? { txt: 'Saqué ' + (antes.length > 2 ? antes.length + ' materias' : une(antes.map((m) => CORTO_DE(m)))) + ': ya hay grupos de ' + antes[0].sem + '.' } : null, menu: null, combos: null, filtro: null, plegado: false, lleva: null, sel: null, corte: 'inset(0 86% 0 0 round 999px)', copiado: false,
     };
     if (abierta) this.state.pag = this.paginaDe(abierta, this.state);
@@ -86,7 +88,7 @@ export class Planeador extends Component {
   /* ---- La lista de materias ---- */
   lista(s) {
     const q = C.norm(s.q.trim());
-    const L = q ? this.M.filter((m) => C.coincide(m, q)) : this.M.filter((m) => m.g.length && (s.comp === 'todo' ? m.t !== 'L' : TIPO[m.t].c === s.comp) && (!s.tipo || m.t === s.tipo));
+    const L = q ? this.M.filter((m) => C.coincide(m, q)) : this.M.filter((m) => m.g.length && (s.comp === 'todo' ? (this.tienePlan ? m.t !== 'L' : true) : TIPO[m.t].c === s.comp) && (!s.tipo || m.t === s.tipo));
     return L.sort((a, b) => !a.g.length - !b.g.length || ORDEN.indexOf(a.t) - ORDEN.indexOf(b.t) || a.n.localeCompare(b.n, 'es'));
   }
   paginaDe(cod, s) {
@@ -299,7 +301,7 @@ export class Planeador extends Component {
     if (s.sel) { const c = s.sel; return { txt: this.corto(c) + ', grupo ' + Object.fromEntries(s.puestas)[c] + '.', accion: 'Cambiar', haz: () => this.abre(c), otra: 'Quitar', hazOtra: () => this.quita(c) }; }
     if (s.aviso) return s.aviso;
     if (s.combos) { const c = s.combos; return { txt: (c.i + 1) + ' de ' + c.lista.length + ': ' + C.cuenta(c.lista[c.i].m, 2), pasos: c.lista.length > 1 }; }
-    if (!n) return { txt: this.viejas ? `Horarios ${oferta.adelanto}. En rojo, ${this.viejas} de ${oferta.periodo.replace('-', '-\u2060')}.` : `Horarios ${oferta.adelanto ?? oferta.periodo}.` };
+    if (!n) return { txt: !this.tienePlan ? 'Por ahora incluye las libre elección del campus.' : this.viejas ? `Horarios ${oferta.adelanto}. En rojo, ${this.viejas} de ${oferta.periodo.replace('-', '-\u2060')}.` : `Horarios ${oferta.adelanto ?? oferta.periodo}.` };
     if (m && !s.puestas.some((p) => p[0] === m.cod)) {
       const van = m.g.filter((g) => g.h.length && !this.topa(m.cod, g).length).map((g) => ({ g, m: C.medir(pares.concat([[m.cod, g]])) })).sort((a, b) => C.PESO.dia(a.m) - C.PESO.dia(b.m));
       if (!van.length) return { txt: 'Ningún grupo de esta te cabe.' };
@@ -430,7 +432,7 @@ export class Planeador extends Component {
           <div class="seg-caja">
             <div class="seg" role="group" aria-label="Componente" ref=${this._refSeg}>
               <span class="seg__f" style=${'clip-path: ' + s.corte} aria-hidden="true"></span>
-              ${COMP.map(([id, n]) => html`<button key=${id} type="button" data-seg=${id} aria-pressed=${q ? id === 'libre' : s.comp === id}
+              ${COMP.map(([id, n]) => html`<button key=${id} type="button" data-seg=${id} aria-pressed=${q ? id === 'todo' : s.comp === id}
                 onClick=${() => { if (id === 'libre') this.conLibre(); const sigue = ab && ((id === 'todo' && ab.t !== 'L') || TIPO[ab.t].c === id); this.buscaFila = true; this.setState({ comp: id, tipo: null, q: '', pag: sigue ? this.paginaDe(ab.cod, { ...s, comp: id, tipo: null, q: '' }) : 0, plegado: false, mira: null, filtro: null, ...(sigue ? {} : { abierta: null }) }); }}>${n}</button>`)}
             </div>
           </div>
