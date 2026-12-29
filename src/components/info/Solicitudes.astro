@@ -1,0 +1,36 @@
+---
+import Tema from './Tema.astro';
+import Icono from '../Icono.astro';
+import tramites from '../../data/tramites.json';
+const PASOS = [
+  ['search', 'Ubica tu solicitud', 'Mira en la página de trámites de la Facultad qué pide la tuya.'],
+  ['files', 'Reúne los soportes', 'Sigue la guía estudiantil para trámites y solicitudes de la Facultad.'],
+  ['calendar-days', 'Revisa las fechas', 'La Facultad publica las fechas de solicitudes de cada periodo.'],
+  ['send', 'Radícala', 'Hazlo por el medio que indique el procedimiento de tu trámite.'],
+  ['mail', 'Haz seguimiento', 'Dudas: asuntosarq_med@unal.edu.co, Bloque 24, oficina 110-12.'],
+];
+---
+<Tema id="solicitudes" titulo="Solicitudes estudiantiles" clave="Revisa las *fechas* antes de radicar."
+  puntos={[
+    ['calendar-days', 'Cada periodo tiene fechas', 'Las publica la Facultad en su página de trámites.'],
+    ['files', 'Soportes completos', 'Con tu nombre, documento y datos de contacto.'],
+    ['mail', 'Asuntos Estudiantiles', 'Bloque 24, oficina 110-12. Teléfono 430 9454.'],
+  ]}
+  enlace={{ texto: 'Asuntos Estudiantiles', url: 'https://arquitectura.medellin.unal.edu.co/secretaria-de-facultad/tramites-estudiantiles' }}>
+  <div class="escena soli" id="soli">
+    <div class="ruta" id="ruta" style="--p:0">
+      <span class="ruta__v" aria-hidden="true"><i></i></span><span class="ruta__s" aria-hidden="true"><Icono nombre="mail" px={24} /></span>
+      <ol>{PASOS.map(([icono, t], i) => <li><button type="button" data-paso={i} aria-current={i === 0 ? 'step' : undefined} aria-label={`Paso ${i + 1}: ${t}`}><Icono nombre={icono} px={22} /></button></li>)}</ol>
+    </div>
+    <div class="respuesta" aria-live="polite">{PASOS.map(([, t, d], i) => <p hidden={i !== 0}><b>{i + 1}. {t}</b>{d}</p>)}</div>
+    <div class="fichas"><button type="button" id="confirma" aria-pressed="false" hidden><Icono nombre="check" px={18} />Listo</button></div>
+    <button type="button" class="boton" id="soli-sigue"><span>Siguiente paso</span></button>
+  </div>
+  <div class="busca">
+    <label for="busca">Busca tu solicitud</label>
+    <div class="busca__c"><Icono nombre="search" px={22} /><input id="busca" type="search" placeholder="Reingreso, traslado, trabajo de grado…" autocomplete="off" /></div>
+    <ul id="tramites">{tramites.map((t) => <li><a href={t.url}>{t.titulo}</a></li>)}</ul>
+    <button type="button" class="enlace" id="ver-tramites" hidden>Ver las {tramites.length}</button>
+    <p class="mini" id="busca-nada" hidden>No hay una solicitud con ese nombre. Prueba con otra palabra.</p>
+  </div>
+</Tema>

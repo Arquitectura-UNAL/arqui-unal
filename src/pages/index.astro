@@ -1,0 +1,149 @@
+---
+import '../styles/inicio.css';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Letras from '../components/Letras.astro';
+import Paso from '../components/Paso.astro';
+import Visor from '../components/Visor.astro';
+import { CARRERAS } from '../data/carreras.js';
+import { FOTOS } from '../data/fotos.js';
+
+// Cifras e historia: reseña oficial de la Facultad, en arquitectura.medellin.unal.edu.co/facultad/resena
+const CIFRAS = [['3', 'pregrados'], ['5', 'maestrías'], ['4', 'laboratorios'], ['1', 'doctorado']];
+const LOGROS = [
+  { n: '8', de: 'años', texto: 'de acreditación para Arquitectura, desde febrero de 2024' },
+  { n: '3', texto: 'especializaciones en obra, patología y gestión inmobiliaria' },
+  { n: '2', texto: 'bloques para estudiar, el 24 y el 25, en el campus El Volador' },
+];
+const ESCENAS = [
+  { archivo: 'b-patio', ancho: 1200, alto: 1600, foco: '50% 60%', alt: 'Vacío central del Bloque 24', titulo: 'Aprendes haciendo', texto: 'Laboratorios de Construcción, Artes, Producción Virtual y Graficación, y el Fab Lab.' },
+  { archivo: 'b-fachada', ancho: 1280, alto: 960, foco: '50% 50%', alt: 'Fachada del Bloque 24', titulo: 'El Bloque 24 es tu casa', texto: 'Aulas, Auditorio Samuel Melguizo y Unidad de Documentación en Hábitat.' },
+  { archivo: 'b-jardin', ancho: 917, alto: 610, foco: '50% 50%', alt: 'Bloque 24 entre jardines', titulo: 'En pleno El Volador', texto: 'Estudias entre árboles, con el intercampus para moverte entre sedes.' },
+];
+const HISTORIA = [
+  { anio: '1946', texto: 'Se crea el programa de Arquitectura en la Facultad de Minas', archivo: 'b-fachada', ancho: 1280, alto: 960, foco: '50% 50%', alt: 'El Bloque 24, sede actual de la Facultad', pie: 'El Bloque 24, hoy' },
+  { anio: '1954', texto: 'Nace la Facultad de Arquitectura, fundada por Pedro Nel Gómez', archivo: 'b-jardin', ancho: 917, alto: 610, foco: '50% 50%', alt: 'El Bloque 24, sede actual de la Facultad', pie: 'El Bloque 24, hoy' },
+  { anio: '1967', texto: 'Se crea el posgrado en Planeación Física Urbana', archivo: 'b-bloque', ancho: 615, alto: 291, foco: '50% 50%', alt: 'El Bloque 24, sede actual de la Facultad', pie: 'El Bloque 24, hoy' },
+  { anio: '1968', texto: 'Se abre la carrera de Construcción', archivo: 'b-patio', ancho: 1200, alto: 1600, foco: '50% 50%', alt: 'El Bloque 24, sede actual de la Facultad', pie: 'El Bloque 24, hoy' },
+  { anio: '1975', texto: 'Llega el programa de Artes', archivo: 'b-palmas', ancho: 743, alto: 269, foco: '50% 50%', alt: 'El Bloque 24, sede actual de la Facultad', pie: 'El Bloque 24, hoy' },
+];
+const filas = [FOTOS.slice(0, 3), FOTOS.slice(3)];
+---
+<Base titulo="Arqui Medellín · Arquitectura, Construcción y Artes en la UNAL" pagina="inicio"
+  descripcion="Los pregrados de la Facultad de Arquitectura de la UNAL Medellín: cómo entrar, rutas intercampus, calendario, trámites, horarios y calculadora de PAPA.">
+  <link slot="head" rel="preload" as="image" href="/img/b-fachada.webp" fetchpriority="high" />
+  <main>
+    <section class="portada" data-portada>
+      <div class="portada__foto" data-foto><img src="/img/b-fachada.webp" alt="Fachada del Bloque 24, Facultad de Arquitectura" width="1280" height="960" /></div>
+      <div class="ancho portada__in">
+        <h1><img class="portada__logo" data-logo src="/img/marca.svg" alt="Arqui Medellín" width="720" height="357" /><span class="solo-lector">, la web estudiantil de la Facultad de Arquitectura de la Universidad Nacional de Colombia (UNAL), sede Medellín</span></h1>
+        <div class="portada__p vidrio" data-panel>
+          <p>La Facultad de Arquitectura de la Universidad Nacional (UNAL), en Medellín. Desde 1954.</p>
+          <dl class="cifras">{CIFRAS.map(([n, t]) => <div><dt>{t}</dt><dd data-n>{n}</dd></div>)}</dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec aqui">
+      <div class="ancho">
+        <div class="aqui__cab"><h2 class="resalta">Tu carrera <mark>empieza aquí</mark></h2><p>Si estás escogiendo universidad, esto es lo que encuentras en Arquitectura.</p></div>
+        <ul class="logros" data-rv>
+          {LOGROS.map((l) => <li><b><span data-n>{l.n}</span>{l.de && <small>{l.de}</small>}</b><span>{l.texto}</span></li>)}
+        </ul>
+        <div class="escenas" data-rvs>
+          {ESCENAS.map((e) => (
+            <article><div class="escenas__f"><img src={`/img/${e.archivo}.webp`} alt={e.alt} width={e.ancho} height={e.alto} loading="lazy" style={`object-position:${e.foco}`} /></div><h3>{e.titulo}</h3><p>{e.texto}</p></article>
+          ))}
+        </div>
+        <div class="gratis" data-rv>
+          <img src="/img/b-plaza.webp" alt="Plazoleta de entrada al Bloque 24" width="864" height="262" loading="lazy" />
+          <div class="gratis__t">
+            <h3 class="resalta">Tu matrícula puede salir <mark>gratis</mark></h3>
+            <p>La Nacional es pública. Con la Política de Gratuidad, si cumples los requisitos, el Estado paga tu matrícula de pregrado.</p>
+            <a class="boton" href="https://admisiones.unal.edu.co/pregrado/">Cómo entrar</a>
+          </div>
+        </div>
+        <p class="fuente">Datos de la <a href="https://arquitectura.medellin.unal.edu.co/facultad/resena">reseña</a> y la <a href="https://arquitectura.medellin.unal.edu.co/escuelas/pregrados">oferta de pregrado</a> de la Facultad.</p>
+      </div>
+    </section>
+
+    <section class="sec historia">
+      <div class="ancho">
+        <div class="historia__in" data-historia>
+          <div class="marco" data-marco>
+            {HISTORIA.map((h, i) => <figure class:list={{ on: i === 0 }}><img src={`/img/${h.archivo}.webp`} alt={h.alt} width={h.ancho} height={h.alto} loading="lazy" style={`object-position:${h.foco}`} /><figcaption>{h.pie}</figcaption></figure>)}
+          </div>
+          <div class="historia__t">
+            <Letras class="titulo" texto="Desde 1946" />
+            <p class="grande">Empezó como un programa dentro de la Facultad de Minas. Hoy reúne arquitectura, construcción, artes, hábitat y territorio.</p>
+            <ol class="anios" data-anios>
+              {HISTORIA.map((h, i) => <li class:list={{ on: i === 0 }}><b>{h.anio}</b><span>{h.texto}</span></li>)}
+            </ol>
+          </div>
+          <div class="tramos" data-tramos aria-hidden="true">{HISTORIA.map(() => <i></i>)}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="ancho">
+        <div class="sec__cab"><Letras class="titulo" texto="Tres carreras" /><p>Arquitectura, Construcción y Artes Plásticas. <a href="/carreras">Conócelas</a>.</p></div>
+        <ul class="sellos" data-rvs>
+          {CARRERAS.map((c) => {
+            const Tag = c.url ? 'a' : 'div';
+            return <li><Tag class="sello" href={c.url || undefined} data-carrera={c.url ? c.id : undefined} data-nombre={c.nombre} data-colores={`${c.acento},${c.fondo}`}><img src={`/img/logo-${c.id}.webp`} alt="" width="124" height="124" loading="lazy" />{c.nombre}</Tag></li>;
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <section class="lleva" data-instalar>
+      <div class="ancho lleva__in">
+        <div class="lleva__t">
+          <h2 class="resalta">Lleva a Arqui <mark>en tu celular</mark></h2>
+          <p>Rutas, herramientas y fechas a un toque, y lo último que viste funciona sin internet.</p>
+          <button type="button" class="boton boton--claro"><Icono nombre="download" px={20} />Instalar la app</button>
+        </div>
+        <div class="tels" aria-hidden="true">{['rutas', 'herramientas', 'inicio'].map((p) => <img class={`tel tel--${p}`} src={`/img/app/pantalla-${p}.webp`} alt="" width="585" height="1266" loading="lazy" />)}</div>
+      </div>
+    </section>
+
+    <section class="contacto">
+      <img data-px src="/img/b-jardin.webp" alt="El Bloque 24 entre los árboles de El Volador" width="917" height="610" loading="lazy" />
+      <div class="ancho">
+        <div class="contacto__p vidrio" data-rv>
+          <Letras texto="Contacto" />
+          <p class="contacto__n">¿Tienes dudas? Estos son los canales oficiales de la Facultad.</p>
+          <ul class="datos">
+            <li><Icono nombre="map-pin" px={26} /><span><b>Carrera 65 # 59A-110</b>Campus El Volador, Medellín</span></li>
+            <li><Icono nombre="phone" px={26} /><span><b>Asuntos Estudiantiles</b><a href="tel:+576044309454">+57 (604) 430 9454</a></span></li>
+            <li><Icono nombre="instagram" px={26} /><span><b>Instagram</b><a href="https://www.instagram.com/facultadarquitecturaunal/">@facultadarquitecturaunal</a></span></li>
+            <li><Icono nombre="globe" px={26} /><span><b>Página web</b><a href="https://arquitectura.medellin.unal.edu.co/">arquitectura.medellin.unal.edu.co</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec galeria">
+      <div class="ancho galeria__cab"><h2 class="resalta">Recuerdos que <mark>te llevas</mark></h2><p>El Bloque 24, sus patios, sus escaleras y sus jardines.</p></div>
+      <div class="cintas" data-galeria="todas">
+        {filas.map((fila, i) => (
+          <div class:list={['pista', { 'pista--r': i }]}>
+            {[...fila, ...fila].map((f, j) => (
+              <button type="button" class="ft" data-foto={f.archivo} aria-label={`Ampliar: ${f.texto}`} tabindex={j < fila.length ? undefined : -1} aria-hidden={j < fila.length ? undefined : 'true'}>
+                <img src={`/img/${f.archivo}.webp`} alt="" width={Math.round((268 * f.ancho) / f.alto)} height="268" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Visor />
+  <Paso />
+</Base>
+
+<script>
+  import '../scripts/historia.js';
+</script>
